@@ -5,7 +5,7 @@ whether to buy. **Replay** asks whether the simulator predicts the next
 recorded action. **Rollout** lets it act and measures how the resulting visits
 compare with the recorded ones.
 
-[![A shopper and the OneUser agent choose the same cart for different reasons. Watch the 30-second demo.](assets/oneuser-launch.jpg)](assets/oneuser-launch.mp4)
+https://github.com/user-attachments/assets/c533d78d-876b-4b3d-905a-f91e4e089945
 
 [▶ Watch the 30-second demo](assets/oneuser-launch.mp4) · [Documentation](docs/README.md) · [Examples](examples/README.md) · [Tests](tests/README.md) · [UserArena reproduction](examples/userarena/training_free/README.md)
 
