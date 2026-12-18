@@ -1,0 +1,2 @@
+mode: train_optd
+training_recipe: optd_minimal.yaml

@@ -1,0 +1,22 @@
+{
+  "session_id": "oneuser-teacher-demo",
+  "responses": [
+    {
+      "mindset": "Browse the items below.",
+      "episodic_memory": null,
+      "preference_memory": null,
+      "action": {
+        "type": "scroll_down",
+        "distance": 439
+      }
+    },
+    {
+      "mindset": "That completes my visit.",
+      "episodic_memory": null,
+      "preference_memory": null,
+      "action": {
+        "type": "end"
+      }
+    }
+  ]
+}

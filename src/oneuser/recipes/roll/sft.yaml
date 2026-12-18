@@ -1,0 +1,17 @@
+backend: llamafactory
+nproc_per_node: 8
+llamafactory_args:
+  template: qwen3_5
+  finetuning_type: full
+  freeze_vision_tower: true
+  freeze_multi_modal_projector: false
+  freeze_language_model: false
+  cutoff_len: 8192
+  image_max_pixels: 200704
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 1
+  learning_rate: 0.00002
+  max_steps: 1
+  save_steps: 1
+  logging_steps: 1
+  bf16: true

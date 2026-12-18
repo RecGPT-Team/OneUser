@@ -1,0 +1,5 @@
+mode: evaluate
+traces_path: ../../runs/quickstart/rollout/rollout_traces.jsonl
+references_path: ../../src/oneuser/assets/bbox_logs/references.jsonl
+model_label: DemoGenerator
+output_dir: ../../runs/quickstart/scores/rollout

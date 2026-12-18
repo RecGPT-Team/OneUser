@@ -1,0 +1,15 @@
+defaults: [agentic_reinforce, _self_]
+adv_estimator: reinforce
+reward_normalization:
+  grouping: batch
+  method: mean_std
+  norm_mean_type: batch
+  norm_std_type: batch
+add_token_level_kl: false
+whiten_advantages: false
+use_kl_loss: true
+kl_loss_coef: 0.001
+loss_agg_mode: seq-mean-token-mean
+advantage_clip: 2.0
+dual_clip_loss: true
+reward_clip: 10

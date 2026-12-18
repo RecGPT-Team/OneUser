@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneUser - Interactive Simulator</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><header><strong>OneUser</strong><span>Interactive simulator</span></header>
+<main><section aria-label="Interactive environment"><div class="toolbar"><label>Feed layout <select id="layout"><option value="double_column">Two columns</option><option value="single_column">One column</option></select></label><label>Observation <select id="modality"><option value="gui">GUI</option><option value="text">Text</option><option value="multimodal">Multimodal</option></select></label></div>
+<div id="view"></div><div id="media"></div><div id="actions"></div></section>
+<aside><div class="heading"><h1>Session trace</h1><button id="reset">Reset</button></div><p id="empty">Choose an item to start the trace.</p><ol id="trace"></ol></aside></main>
+<p id="error" role="alert"></p></body></html>

@@ -1,0 +1,5 @@
+feed_layout: double_column
+modality: gui
+max_attempts: 8
+attributes:
+  goal: "Open the Trail Flask, save it, add it to the cart and return to the feed."

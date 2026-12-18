@@ -1,0 +1,3 @@
+defaults: [agentic_grpo, _self_]
+adv_estimator: reinforce
+reward_normalization: {grouping: batch, method: identity}

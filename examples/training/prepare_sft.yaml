@@ -1,0 +1,5 @@
+mode: prepare_sft
+dataset: catalog
+dataset_revision: "1"
+samples_path: ../../runs/training-example/teacher.jsonl
+output_dir: ../../runs/training-example/dataset

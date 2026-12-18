@@ -1,0 +1,4 @@
+backend: roll
+opd_objective: gkd
+config: agentic_opd.yaml
+scene: scene.yaml

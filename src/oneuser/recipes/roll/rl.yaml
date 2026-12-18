@@ -1,0 +1,4 @@
+backend: roll
+algorithm: grpo
+scene: scene.yaml
+reward_factory: oneuser.training.rewards:TaskGoalReward

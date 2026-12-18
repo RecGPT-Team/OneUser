@@ -1,0 +1,8 @@
+defaults: [agentic_rl, _self_]
+adv_estimator: grpo
+reward_normalization: {grouping: traj_group_id, method: mean_std}
+
+actor_train:
+  infer_batch_size: 2
+reference:
+  infer_batch_size: 2

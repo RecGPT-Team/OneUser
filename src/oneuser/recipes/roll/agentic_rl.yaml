@@ -1,0 +1,102 @@
+defaults: [_self_]
+exp_name: oneuser_rl
+seed: 42
+num_gpus_per_node: 8
+pretrain: ${oc.env:ONEUSER_MODEL_PATH}
+reward_pretrain: ${pretrain}
+output_dir: ${oc.env:ONEUSER_RUN_DIR}
+logging_dir: ${output_dir}/logs
+render_save_dir: ${output_dir}/render
+track_with: tensorboard
+tracker_kwargs:
+  log_dir: ${output_dir}/tensorboard
+checkpoint_config:
+  type: file_system
+  output_dir: ${output_dir}/checkpoints
+max_steps: ${oc.decode:${oc.env:ONEUSER_RL_STEPS}}
+save_steps: 1
+eval_steps: 0
+logging_steps: 1
+resume_from_checkpoint: false
+sequence_length: 8192
+max_actions_per_traj: 8
+max_tokens_per_step: 128
+rollout_batch_size: 8
+val_batch_size: 1
+adv_estimator: grpo
+ppo_epochs: 1
+init_kl_coef: 0.0
+skip_mock_system_prompt: true
+actor_train:
+  name: actor_train
+  model_args:
+    dtype: bf16
+    attn_implementation: sdpa
+  training_args:
+    learning_rate: 1.0e-6
+    per_device_train_batch_size: 1
+    gradient_accumulation_steps: 2
+  data_args: {template: native}
+  strategy_args:
+    strategy_name: fsdp2_train
+    strategy_config: {fsdp_size: 4, param_dtype: bf16, reduce_dtype: float32}
+  device_mapping: list(range(0,4))
+actor_infer:
+  model_args: {dtype: bf16}
+  data_args: {template: native}
+  generating_args: {max_new_tokens: 128, temperature: 1.0, top_p: 0.95, num_return_sequences: 1}
+  strategy_args:
+    strategy_name: vllm
+    strategy_config:
+      tensor_parallel_size: 1
+      max_model_len: 8192
+      gpu_memory_utilization: 0.8
+      limit_mm_per_prompt: {image: 8}
+  device_mapping: list(range(4,8))
+reference:
+  model_args: {dtype: bf16, attn_implementation: sdpa}
+  data_args: {template: native}
+  strategy_args: {strategy_name: hf_infer}
+  device_mapping: list(range(0,4))
+reward_normalization: {grouping: state, method: mean_std}
+train_env_manager:
+  group_size: 8
+  num_env_groups: 1
+  num_groups_partition: [1]
+  max_env_num_per_worker: 8
+  tags: [OneUserEnv]
+val_env_manager:
+  group_size: 1
+  num_env_groups: 1
+  num_groups_partition: [1]
+  max_env_num_per_worker: 1
+  tags: [OneUserValEnv]
+custom_envs:
+  OneUserEnv:
+    env_type: oneuser-env
+    env_manager_cls: oneuser.training.roll_manager.OneUserVLTrajEnvManager
+    max_steps: ${max_actions_per_traj}
+    max_tokens_per_step: ${max_tokens_per_step}
+    image_max_pixels: 200704
+    prompt_history: current
+    use_thread_lock: true
+    agent_system_template: ""
+    pre_step_template: ""
+    next_step_template: ""
+    env_config:
+      recipe: ${oc.env:ONEUSER_SCENE}
+      reward_factory: "${oc.env:ONEUSER_REWARD_FACTORY,'oneuser.training.rewards:TaskGoalReward'}"
+  OneUserValEnv:
+    env_type: oneuser-env
+    env_manager_cls: ${custom_envs.OneUserEnv.env_manager_cls}
+    max_steps: ${max_actions_per_traj}
+    max_tokens_per_step: ${max_tokens_per_step}
+    image_max_pixels: 200704
+    prompt_history: current
+    use_thread_lock: true
+    agent_system_template: ""
+    pre_step_template: ""
+    next_step_template: ""
+    env_config:
+      recipe: ${oc.env:ONEUSER_VAL_SCENE,${oc.env:ONEUSER_SCENE}}
+      reward_factory: "${oc.env:ONEUSER_REWARD_FACTORY,'oneuser.training.rewards:TaskGoalReward'}"

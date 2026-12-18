@@ -1,0 +1,5 @@
+model: ../../checkpoints/sta-checkpoint-600
+data: ../../data/userarena/sft_train.jsonl
+anchors: ../../data/userarena/intent_anchors.jsonl
+image_root: ../../data/userarena/images
+output_dir: ../../runs/optd-minimal

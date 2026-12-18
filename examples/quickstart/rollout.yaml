@@ -1,0 +1,8 @@
+mode: rollout
+dataset: logged
+data_path: ../../src/oneuser/assets/bbox_logs/references.jsonl
+image_root: ../../src/oneuser/assets/bbox_logs
+modality: text
+generator_factory: oneuser.simulator.generators:DemoGenerator
+model_label: DemoGenerator
+output_dir: ../../runs/quickstart/rollout

@@ -1,0 +1,23 @@
+defaults: [agentic_rl, _self_]
+pure_opd_pipeline_type: agentic
+max_steps: ${oc.decode:${oc.env:ONEUSER_RL_STEPS}}
+adv_estimator: reinforce
+reward_normalization: {grouping: batch, method: identity}
+student_train:
+  model_args: ${actor_train.model_args}
+  training_args: ${actor_train.training_args}
+  data_args: ${actor_train.data_args}
+  strategy_args: ${actor_train.strategy_args}
+  device_mapping: ${actor_train.device_mapping}
+  infer_batch_size: 2
+student_infer: ${actor_infer}
+teacher:
+  default:
+    model_args:
+      model_name_or_path: ${oc.env:ONEUSER_TEACHER_MODEL_PATH,${pretrain}}
+      dtype: bf16
+      attn_implementation: sdpa
+    data_args: {template: native}
+    strategy_args: {strategy_name: hf_infer}
+    device_mapping: list(range(0,4))
+    infer_batch_size: 2

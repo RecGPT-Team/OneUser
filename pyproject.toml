@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oneuser"
+version = "0.1.0"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+description = "Unified modular user simulation, evaluation, and training framework"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10.0", "PyYAML>=6", "certifi"]
+
+[project.scripts]
+oneuser = "oneuser.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+oneuser = ["assets/*", "assets/bbox_logs/*", "assets/multiturn_logs/*", "web/*", "recipes/roll/*", "recipes/composed/*.yaml", "recipes/sft/*"]

@@ -1,0 +1,67 @@
+[
+  {
+    "item_id": "flask",
+    "title": "Trail Flask",
+    "description": "Vacuum insulated steel, 500 ml. Twist the lid to open.",
+    "price": "$34",
+    "presentation": "video",
+    "reviews": [
+      "Matches the product description."
+    ],
+    "poster": "flask.jpg",
+    "video": "flask.webm"
+  },
+  {
+    "item_id": "tote",
+    "title": "Canvas Carryall",
+    "description": "Heavy cotton canvas with reinforced handles.",
+    "price": "$28",
+    "presentation": "image",
+    "reviews": [
+      "Matches the product description."
+    ],
+    "poster": "tote.jpg"
+  },
+  {
+    "item_id": "cup",
+    "title": "Stoneware Cup",
+    "description": "Glazed ceramic, 250 ml. A quiet morning essential.",
+    "price": "$18",
+    "presentation": "image",
+    "reviews": [
+      "Matches the product description."
+    ],
+    "poster": "cup.jpg"
+  },
+  {
+    "item_id": "linen",
+    "title": "Linen Tea Towel",
+    "description": "Woven flax. Softens with each wash.",
+    "price": "$12",
+    "presentation": "text",
+    "reviews": [
+      "Matches the product description."
+    ]
+  },
+  {
+    "item_id": "lamp",
+    "title": "Reading Light",
+    "description": "A compact metal shade with a warm reading light.",
+    "price": "$49",
+    "presentation": "image",
+    "reviews": [
+      "Matches the product description."
+    ],
+    "poster": "lamp.jpg"
+  },
+  {
+    "item_id": "notebook",
+    "title": "Pocket Notebook",
+    "description": "Recycled paper, 80 unruled pages.",
+    "price": "$9",
+    "presentation": "text",
+    "reviews": [
+      "Matches the product description."
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "session_id": "session1",
+  "responses": [
+    {
+      "mindset": "I want to scroll down and see whether anything catches my interest.",
+      "episodic_memory": null,
+      "preference_memory": null,
+      "action": {
+        "type": "scroll_down",
+        "distance": 439
+      }
+    },
+    {
+      "mindset": "I have browsed enough for now and will end the session.",
+      "episodic_memory": null,
+      "preference_memory": null,
+      "action": {
+        "type": "end"
+      }
+    }
+  ]
+}

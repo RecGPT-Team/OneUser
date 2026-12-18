@@ -1,0 +1,6 @@
+memory_factory: oneuser.simulator.memory:NoMemory
+generator_factory: oneuser.simulator.generators:DemoGenerator
+feed_layout: double_column
+modality: text
+seed: 42
+max_attempts: 12

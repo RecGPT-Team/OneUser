@@ -1,0 +1,7 @@
+{
+  "data": "../../assets/multiturn_logs/teacher_session.jsonl",
+  "image_root": "../../assets/multiturn_logs",
+  "teacher_files": [
+    "../../assets/multiturn_logs/teacher_responses.json"
+  ]
+}

@@ -1,0 +1,6 @@
+memory_factory: example_memory.py:build_memory
+generator_factory: oneuser.simulator.generators:DemoGenerator
+feed_layout: double_column
+modality: text
+seed: 42
+max_attempts: 12

@@ -1,0 +1,10 @@
+defaults: [agentic_grpo, _self_]
+adv_estimator: gigpo
+batch_adjust_mode: copy
+step_reward_weight: 1.0
+episode_reward_weight: 1.0
+step_reward_gamma: 0.95
+reward_normalization: {grouping: traj_group_id, method: mean}
+custom_envs:
+  OneUserEnv:
+    env_manager_cls: oneuser.training.roll_manager.OneUserVLStepEnvManager

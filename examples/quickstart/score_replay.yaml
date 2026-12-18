@@ -1,0 +1,3 @@
+mode: evaluate
+traces_path: ../../runs/quickstart/replay/replay_traces.jsonl
+output_dir: ../../runs/quickstart/scores/replay
